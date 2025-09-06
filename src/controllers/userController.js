@@ -8,7 +8,6 @@ const {
     updateUserService,
     deleteUserService
 } = require('../models/userModel');
-const { v4: uuidv4 } = require('uuid');
 const asyncHandler = require('express-async-handler');
 const createError = require('http-errors');
 const { handleResponse } = require('../utils/responseHandler');
@@ -36,7 +35,7 @@ const getUserById = asyncHandler(async (req, res, next) => {
 // Create a new user
 const createUser = asyncHandler(async (req, res) => {
     const { name, email } = req.body;
-    const id = uuidv4();
+    const id = Date.now().toString(36) + Math.random().toString(36).substring(2, 8);
     const newUser = await createUserService(id, name, email);
     res.status(201).json(newUser);
 });
